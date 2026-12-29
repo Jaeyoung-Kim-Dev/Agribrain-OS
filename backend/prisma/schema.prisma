@@ -1,15 +1,91 @@
-// This is your Prisma schema file,
-// learn more about it in the docs: https://pris.ly/d/prisma-schema
-
-// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
-// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
-
 generator client {
-  provider = "prisma-client"
-  output   = "../src/generated/prisma"
+  provider = "prisma-client-js"
 }
 
 datasource db {
   provider = "postgresql"
   url      = env("DATABASE_URL")
+}
+
+enum EquipmentStatus {
+  AVAILABLE
+  IN_USE
+  MAINTENANCE
+}
+
+enum TaskType {
+  SPRAYING
+  FERTILIZING
+  IRRIGATION
+  SCOUTING
+}
+
+enum TaskStatus {
+  PENDING_APPROVAL
+  SCHEDULED
+  IN_PROGRESS
+  COMPLETED
+  REJECTED
+}
+
+model Farm {
+  id         String      @id @default(cuid())
+  name       String
+  region     String
+  totalAcres Int
+  createdAt  DateTime    @default(now())
+  updatedAt  DateTime    @updatedAt
+  fields     Field[]
+  equipment  Equipment[]
+}
+
+model Field {
+  id           String     @id @default(cuid())
+  farmId       String
+  code         String     @unique // Matches field_code in DuckDB telemetry dataset
+  name         String
+  cropType     String
+  areaHectares Float
+  soilType     String
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+  farm         Farm       @relation(fields: [farmId], references: [id], onDelete: Cascade)
+  tasks        WorkTask[]
+
+  @@index([farmId])
+}
+
+model Equipment {
+  id        String          @id @default(cuid())
+  farmId    String
+  assetCode String          @unique
+  name      String
+  type      String
+  status    EquipmentStatus @default(AVAILABLE)
+  createdAt DateTime        @default(now())
+  updatedAt DateTime        @updatedAt
+  farm      Farm            @relation(fields: [farmId], references: [id], onDelete: Cascade)
+  tasks     WorkTask[]
+
+  @@index([farmId, status])
+}
+
+model WorkTask {
+  id              String     @id @default(cuid())
+  fieldId         String
+  equipmentId     String?
+  title           String
+  taskType        TaskType
+  status          TaskStatus @default(PENDING_APPROVAL)
+  priority        String     @default("MEDIUM") // LOW, MEDIUM, HIGH, CRITICAL
+  recommendedByAi Boolean    @default(false)
+  aiReasoning     String?
+  scheduledFor    DateTime?
+  createdAt       DateTime   @default(now())
+  updatedAt       DateTime   @updatedAt
+  field           Field      @relation(fields: [fieldId], references: [id], onDelete: Cascade)
+  equipment       Equipment? @relation(fields: [equipmentId], references: [id], onDelete: SetNull)
+
+  @@index([fieldId, status])
+  @@index([status, createdAt])
 }

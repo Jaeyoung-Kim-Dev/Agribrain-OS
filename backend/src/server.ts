@@ -1,0 +1,37 @@
+import Fastify from 'fastify';
+import cors from '@fastify/cors';
+import dotenv from 'dotenv';
+import prismaPlugin from './plugins/prisma.js';
+import { healthRoutes } from './routes/health.js';
+
+dotenv.config();
+
+async function buildServer() {
+  const app = Fastify({
+    logger: true,
+  });
+
+  await app.register(cors, {
+    origin: process.env.FRONTEND_URL || 'http://localhost:5173',
+    credentials: true,
+  });
+
+  await app.register(prismaPlugin);
+  await app.register(healthRoutes, { prefix: '/api/v1' });
+
+  return app;
+}
+
+async function start() {
+  const app = await buildServer();
+  const port = Number(process.env.PORT) || 4000;
+
+  try {
+    await app.listen({ port, host: '0.0.0.0' });
+  } catch (err) {
+    app.log.error(err);
+    process.exit(1);
+  }
+}
+
+start();
