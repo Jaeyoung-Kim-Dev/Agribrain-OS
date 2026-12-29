@@ -1,0 +1,1 @@
+{"version":3,"file":"mongo.d.ts","sources":["../../src/plugins/mongo.ts"],"names":[],"mappings":"AACA,OAAO,EAAE,kBAAkB,EAAE,MAAM,SAAS,CAAC;AAC7C,OAAO,EAAE,EAAE,EAAe,MAAM,SAAS,CAAC;AAE1C,OAAO,QAAQ,SAAS,CAAC;IACvB,UAAU,eAAe;QACvB,OAAO,EAAE,EAAE,CAAC;KACb;CACF;;AAoBD,wBAAkD"}

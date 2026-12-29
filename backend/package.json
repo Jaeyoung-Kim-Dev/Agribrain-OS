@@ -14,11 +14,16 @@
   "keywords": [],
   "type": "commonjs",
   "dependencies": {
+    "@duckdb/node-api": "^2.0.1-r.2",
     "@fastify/cors": "^11.4.3",
+    "@langchain/core": "^1.5.7",
+    "@langchain/langgraph": "^1.8.2",
+    "@langchain/openai": "^1.9.1",
     "@prisma/client": "^6.19.3",
     "dotenv": "^18.0.10",
     "fastify": "^5.12.10",
     "fastify-plugin": "^6.0.1",
+    "mongodb": "^8.0.0",
     "zod": "^4.6.7"
   },
   "devDependencies": {

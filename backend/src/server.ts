@@ -2,7 +2,12 @@ import Fastify from 'fastify';
 import cors from '@fastify/cors';
 import dotenv from 'dotenv';
 import prismaPlugin from './plugins/prisma.js';
+import duckdbPlugin from './plugins/duckdb.js';
+import mongoPlugin from './plugins/mongo.js';
 import { healthRoutes } from './routes/health.js';
+import { analyticsRoutes } from './routes/analytics.js';
+import { operationsRoutes } from './routes/operations.js';
+import { agentRoutes } from './routes/agent.js';
 
 dotenv.config();
 
@@ -17,7 +22,13 @@ async function buildServer() {
   });
 
   await app.register(prismaPlugin);
+  await app.register(duckdbPlugin);
+  await app.register(mongoPlugin);
+
   await app.register(healthRoutes, { prefix: '/api/v1' });
+  await app.register(analyticsRoutes, { prefix: '/api/v1' });
+  await app.register(operationsRoutes, { prefix: '/api/v1' });
+  await app.register(agentRoutes, { prefix: '/api/v1' });
 
   return app;
 }
