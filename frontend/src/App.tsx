@@ -1,122 +1,85 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { useState } from 'react';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { Bot, Layers, Sprout } from 'lucide-react';
+import { FarmOperationsView } from './components/FarmOperationsView';
+import { AiPlatformView } from './components/AiPlatformView';
 
-function App() {
-  const [count, setCount] = useState(0)
+const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      staleTime: 1000 * 15,
+      retry: 1,
+    },
+  },
+});
+
+type ActiveTab = 'operations' | 'ai-platform';
+
+export default function App() {
+  const [activeTab, setActiveTab] = useState<ActiveTab>('operations');
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+    <QueryClientProvider client={queryClient}>
+      <div className='min-h-screen flex flex-col'>
+        {/* Top Navigation Header */}
+        <header className='bg-slate-900 text-white border-b border-slate-800 sticky top-0 z-10'>
+          <div className='max-w-7xl mx-auto px-4 sm:px-6 h-15 flex items-center justify-between gap-4'>
+            <div className='flex items-center gap-2.5'>
+              <div className='p-1.5 rounded-lg bg-emerald-500/20 text-emerald-400'>
+                <Sprout className='w-5 h-5' />
+              </div>
+              <div>
+                <div className='flex items-center gap-2'>
+                  <span className='font-bold tracking-tight text-base'>
+                    AgriBrain OS
+                  </span>
+                  <span className='text-[10px] font-mono uppercase px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30'>
+                    The Brain Behind The Barn
+                  </span>
+                </div>
+              </div>
+            </div>
 
-      <div className="ticks"></div>
+            {/* Product Switcher Tabs */}
+            <nav className='flex items-center gap-1.5 bg-slate-800/90 p-1 rounded-xl'>
+              <button
+                type='button'
+                onClick={() => setActiveTab('operations')}
+                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition cursor-pointer ${
+                  activeTab === 'operations'
+                    ? 'bg-emerald-600 text-white shadow-xs'
+                    : 'text-slate-300 hover:text-white'
+                }`}
+              >
+                <Bot className='w-3.5 h-3.5' />
+                Farm Ops & Agent Copilot
+              </button>
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
+              <button
+                type='button'
+                onClick={() => setActiveTab('ai-platform')}
+                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition cursor-pointer ${
+                  activeTab === 'ai-platform'
+                    ? 'bg-indigo-600 text-white shadow-xs'
+                    : 'text-slate-300 hover:text-white'
+                }`}
+              >
+                <Layers className='w-3.5 h-3.5' />
+                Internal AI Platform (Eval & Traces)
+              </button>
+            </nav>
+          </div>
+        </header>
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+        {/* Main Workspace Container */}
+        <main className='flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6'>
+          {activeTab === 'operations' ? (
+            <FarmOperationsView />
+          ) : (
+            <AiPlatformView />
+          )}
+        </main>
+      </div>
+    </QueryClientProvider>
+  );
 }
-
-export default App
