@@ -22,6 +22,8 @@ Modern agricultural operations generate two fundamentally different workloads:
 
 ## 2. Screen shots
 
+<img width="1498" height="1027" alt="Screenshot 2026-12-29 at 9 27 57 PM" src="https://github.com/user-attachments/assets/d11799ac-ad00-434d-bef0-f8e6e783703a" />
+
 ---
 
 ## 3. System Architecture
